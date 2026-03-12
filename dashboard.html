@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="assets/logo.png">
+    <meta
+      name="description"
+      content="لوحة التحكم — سحابة ملفاتك آمنة وسهلة الوصول"
+    />
+    <title>لوحة التحكم — مدار</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Awesome for Icons (using CDN for simplicity or local svgs later) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo-icon"><img src="assets/logo.png" alt="مدار" style="width: 100%; height: 100%; object-fit: contain;"></div>
+          <span class="logo-text">مدار</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-view="all">
+            <i class="fas fa-home"></i>
+            <span>كل الملفات</span>
+          </a>
+          <a href="#" class="nav-item" data-view="recent">
+            <i class="fas fa-clock"></i>
+            <span>الأخيرة</span>
+          </a>
+          <a href="#" class="nav-item" data-view="photos">
+            <i class="fas fa-image"></i>
+            <span>الصور</span>
+          </a>
+          <a href="#" class="nav-item" data-view="docs">
+            <i class="fas fa-file-lines"></i>
+            <span>المستندات</span>
+          </a>
+          <a href="#" class="nav-item" data-view="videos">
+            <i class="fas fa-film"></i>
+            <span>المرئيات</span>
+          </a>
+          <a href="#" class="nav-item" data-view="shared">
+            <i class="fas fa-share-nodes"></i>
+            <span>المشاركة</span>
+          </a>
+          <a href="#" class="nav-item" data-view="trash">
+            <i class="fas fa-trash"></i>
+            <span>المحذوفات</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="storage-usage">
+            <div class="usage-info">
+              <span>المساحة (5 GB)</span>
+              <span id="storage-percent">0%</span>
+            </div>
+            <div class="queue-progress">
+              <div
+                class="progress-fill"
+                id="storage-bar"
+                style="width: 10%"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="file-search"
+              placeholder="ابحث عن ملفاتك هنا..."
+            />
+          </div>
+
+          <div class="top-actions">
+            <button class="action-btn" id="theme-toggle" title="تغيير الوضع">
+              <i class="fas fa-moon"></i>
+            </button>
+            <button class="action-btn" id="geo-btn" title="موقعي">
+              <i class="fas fa-location-dot"></i>
+            </button>
+            <div class="user-profile" id="user-menu-btn">
+              <div class="user-avatar" id="nav-avatar">م</div>
+              <span id="nav-user-name">المستخدم</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dashboard Content Body -->
+        <div class="dashboard-body">
+          <div class="dash-header">
+            <h1 id="dash-welcome">أهلاً بك، مستخدم</h1>
+            <p>إليك نظرة سريعة على ملفاتك ومساحتك التخزينية.</p>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div
+                class="stat-icon"
+                style="
+                  background: rgba(99, 102, 241, 0.1);
+                  color: var(--primary);
+                "
+              >
+                <i class="fas fa-file"></i>
+              </div>
+              <div class="stat-info">
+                <span class="value" id="stat-files-count">0</span>
+                <span class="label">إجمالي الملفات</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-icon"
+                style="
+                  background: rgba(16, 185, 129, 0.1);
+                  color: var(--secondary);
+                "
+              >
+                <i class="fas fa-database"></i>
+              </div>
+              <div class="stat-info">
+                <span class="value" id="stat-storage-used">0 MB</span>
+                <span class="label">مساحة مستخدمة</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-icon"
+                style="background: rgba(244, 63, 94, 0.1); color: var(--accent)"
+              >
+                <i class="fas fa-location-dot"></i>
+              </div>
+              <div class="stat-info">
+                <span class="value" id="user-city">غير محدد</span>
+                <span class="label" id="user-country">موقعك الجغرافي</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- File Manager -->
+          <div class="file-manager">
+            <div class="fm-header">
+              <div class="breadcrumbs" id="breadcrumbs">
+                <span class="breadcrumb-item active">ملفاتي</span>
+              </div>
+
+              <div class="fm-toolbar">
+                <div
+                  class="view-toggle"
+                  style="display: flex; gap: 8px; margin-left: 12px"
+                >
+                  <button
+                    class="action-btn"
+                    id="grid-view-btn"
+                    title="عرض شبكي"
+                  >
+                    <i class="fas fa-th-large"></i>
+                  </button>
+                  <button
+                    class="action-btn"
+                    id="list-view-btn"
+                    title="عرض قائمي"
+                  >
+                    <i class="fas fa-list"></i>
+                  </button>
+                </div>
+                <button class="toolbar-btn" id="create-folder-btn">
+                  <i class="fas fa-folder-plus"></i> مجلد جديد
+                </button>
+                <button class="toolbar-btn primary" id="upload-trigger-btn">
+                  <i class="fas fa-upload"></i> رفع ملف
+                </button>
+              </div>
+            </div>
+
+            <div id="file-content-area" class="file-grid">
+              <!-- Skeletons will be shown here first -->
+              <div
+                class="skeleton"
+                style="height: 160px; border-radius: 12px"
+              ></div>
+              <div
+                class="skeleton"
+                style="height: 160px; border-radius: 12px"
+              ></div>
+              <div
+                class="skeleton"
+                style="height: 160px; border-radius: 12px"
+              ></div>
+              <div
+                class="skeleton"
+                style="height: 160px; border-radius: 12px"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Hidden File Input -->
+    <input type="file" id="file-input" multiple style="display: none" />
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="context-menu">
+      <div class="menu-item" id="ctx-open">
+        <i class="fas fa-folder-open"></i> فتح
+      </div>
+      <div class="menu-item" id="ctx-download">
+        <i class="fas fa-download"></i> تحميل
+      </div>
+      <div class="menu-item" id="ctx-share">
+        <i class="fas fa-share-nodes"></i> مشاركة
+      </div>
+      <div class="menu-item" id="ctx-rename">
+        <i class="fas fa-pen"></i> إعادة تسمية
+      </div>
+      <div class="menu-item" id="ctx-move">
+        <i class="fas fa-file-export"></i> نقل إلى
+      </div>
+      <div
+        class="menu-divider"
+        style="height: 1px; background: var(--border-color); margin: 4px 0"
+      ></div>
+      <div class="menu-item delete" id="ctx-delete">
+        <i class="fas fa-trash"></i> حذف
+      </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Upload Queue Widget -->
+    <div class="upload-queue" id="upload-queue">
+      <div class="queue-header">
+        <span>جاري الرفع...</span>
+        <button id="close-queue"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="queue-list" id="queue-list"></div>
+    </div>
+
+    <!-- Modal System -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal" id="modal">
+        <div class="modal-header">
+          <h3 id="modal-title">عنوان النافذة</h3>
+          <button id="modal-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modal-body">
+          <!-- Modal content injected by JS -->
+        </div>
+        <div class="modal-footer" id="modal-footer">
+          <!-- Modal actions injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts (Load modules first, then entry point) -->
+    <script src="modules/vfs.js"></script>
+    <script src="modules/ui.js"></script>
+    <script src="modules/upload.js"></script>
+    <script src="modules/geo.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

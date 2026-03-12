@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="assets/logo.png">
+    <title>رفع ملف — مدار</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <style>
+      .upload-page-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+          circle at top right,
+          rgba(99, 102, 241, 0.05),
+          transparent
+        );
+        padding: 20px;
+      }
+      .upload-card {
+        background: var(--bg-card);
+        padding: 40px;
+        border-radius: var(--radius-lg);
+        width: 100%;
+        max-width: 600px;
+        box-shadow: var(--shadow-xl);
+        border: 1px solid var(--border-color);
+        text-align: center;
+        animation: fadeInUp 0.6s ease;
+      }
+      .drop-zone {
+        border: 2px dashed var(--gray-300);
+        border-radius: var(--radius-lg);
+        padding: 60px 20px;
+        margin-bottom: 24px;
+        transition: var(--transition);
+        cursor: pointer;
+        background: var(--gray-50);
+      }
+      [data-theme="dark"] .drop-zone {
+        background: var(--gray-800);
+        border-color: var(--gray-700);
+      }
+      .drop-zone:hover {
+        border-color: var(--primary);
+        background: rgba(99, 102, 241, 0.05);
+      }
+      .drop-zone i {
+        font-size: 48px;
+        color: var(--primary);
+        margin-bottom: 16px;
+      }
+      .drop-zone h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .drop-zone p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="upload-page-wrapper">
+      <div class="upload-card">
+        <div class="auth-brand" style="text-align: center; margin-bottom: 32px;">
+            <div class="logo-icon" style="margin: 0 auto 12px; overflow: hidden;"><img src="assets/logo.png" alt="مدار" style="width: 100%; height: 100%; object-fit: contain;"></div>
+            <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">رفع ملف جديد</h1>
+        </div>
+
+        <div class="drop-zone" id="file-content-area">
+          <i class="fas fa-cloud-arrow-up"></i>
+          <h3>اسحب الملفات هنا</h3>
+          <p>أو انقر لاختيار الملفات من جهازك</p>
+        </div>
+
+        <div class="upload-footer-links">
+          <a
+            href="dashboard.html"
+            class="toolbar-btn primary"
+            id="upload-trigger-btn"
+            style="
+              width: 100%;
+              justify-content: center;
+              padding: 14px;
+              border-radius: 12px;
+              font-size: 1.1rem;
+            "
+          >
+            <i class="fas fa-folder-open"></i> تصفح الملفات
+          </a>
+          <div
+            style="
+              margin-top: 20px;
+              display: flex;
+              gap: 12px;
+              justify-content: center;
+            "
+          >
+            <a
+              href="index.html"
+              class="footer-link"
+              style="
+                padding: 10px 20px;
+                background: var(--gray-100);
+                border-radius: 8px;
+                font-weight: 600;
+                color: var(--text-muted);
+              "
+              ><i class="fas fa-home"></i> الرئيسية</a
+            >
+            <a
+              href="dashboard.html"
+              class="footer-link"
+              style="
+                padding: 10px 20px;
+                background: var(--gray-100);
+                border-radius: 8px;
+                font-weight: 600;
+                color: var(--text-muted);
+              "
+              ><i class="fas fa-th-large"></i> لوحة التحكم</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden Input -->
+    <input type="file" id="file-input" multiple style="display: none" />
+
+    <!-- Upload Queue Widget -->
+    <div class="upload-queue" id="upload-queue">
+      <div class="queue-header">
+        <span>جاري الرفع...</span>
+        <button
+          id="close-queue"
+          onclick="this.parentElement.parentElement.style.display = 'none'"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="queue-list" id="queue-list"></div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="modules/vfs.js"></script>
+    <script src="modules/ui.js"></script>
+    <script src="modules/upload.js"></script>
+    <script src="script.js"></script>
+    <script>
+      // Note: script.js will initialize Uploader if window.Uploader exists.
+      // We override the renderAll to avoid errors if this page doesn't have the dashboard elements
+      UI.renderAll = () => {};
+    </script>
+  </body>
+</html>

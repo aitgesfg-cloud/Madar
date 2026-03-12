@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="assets/logo.png">
+    <title>تحميل الملف — مدار</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <style>
+      .download-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(99, 102, 241, 0.05),
+            transparent
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(16, 185, 129, 0.05),
+            transparent
+          );
+        padding: 20px;
+      }
+      .download-card {
+        background: var(--bg-card);
+        padding: 48px 40px;
+        border-radius: var(--radius-lg);
+        width: 100%;
+        max-width: 550px;
+        box-shadow: var(--shadow-xl);
+        border: 1px solid var(--border-color);
+        text-align: center;
+        animation: fadeInUp 0.6s ease;
+      }
+      .file-icon-box {
+        width: 96px;
+        height: 96px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: white;
+        margin: 0 auto 32px;
+        box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+      }
+      .file-info h1 {
+        font-size: 1.6rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        word-break: break-all;
+      }
+      .file-meta {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 40px;
+      }
+      .file-meta span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .download-btn {
+        width: 100%;
+        padding: 16px;
+        font-size: 1.1rem;
+        border-radius: 12px;
+        margin-bottom: 24px;
+      }
+      .download-footer-links {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+      }
+      .footer-link {
+        padding: 12px 24px;
+        border-radius: var(--radius-md);
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        background: var(--gray-100);
+        transition: var(--transition);
+      }
+      [data-theme="dark"] .footer-link {
+        background: var(--gray-800);
+      }
+      .footer-link:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="download-wrapper">
+      <div class="download-card">
+        <div class="file-icon-box" id="dl-icon">
+          <i class="fas fa-file-arrow-down"></i>
+        </div>
+
+        <div class="file-info">
+          <h1 id="dl-file-name">جاري تحميل بيانات الملف...</h1>
+
+          <div class="file-meta">
+            <span
+              ><i class="fas fa-database"></i>
+              <span id="dl-file-size">0 KB</span></span
+            >
+            <span
+              ><i class="fas fa-calendar-alt"></i>
+              <span id="dl-file-date">اليوم</span></span
+            >
+          </div>
+
+          <button
+            class="toolbar-btn primary download-btn"
+            id="dl-download-btn"
+            onclick="downloadFile()"
+          >
+            <i class="fas fa-download"></i> تحميل الآن
+          </button>
+
+          <div class="download-footer-links">
+            <a href="index.html" class="footer-link"
+              ><i class="fas fa-home"></i> الرئيسية</a
+            >
+            <a href="dashboard.html" class="footer-link"
+              ><i class="fas fa-upload"></i> رفع ملفاتي</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <!-- We need script.js for formatting and basic logic, but download page has special needs -->
+    <script src="script.js"></script>
+    <script>
+      // Custom logic for download page initialization
+      document.addEventListener("DOMContentLoaded", () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const encodedUrl = urlParams.get("url");
+        const fileName = decodeURIComponent(
+          urlParams.get("n") || "ملف_بدون_اسم",
+        );
+        const fileSize = parseInt(urlParams.get("s") || "0");
+
+        if (encodedUrl) {
+          try {
+            const directUrl = atob(encodedUrl);
+            window.currentDownloadUrl = directUrl;
+
+            document.getElementById("dl-file-name").textContent = fileName;
+            document.getElementById("dl-file-size").textContent =
+              formatFileSize(fileSize);
+            document.getElementById("dl-file-date").textContent =
+              new Date().toLocaleDateString("ar");
+
+            // Update Page Title
+            document.title = `تحميل: ${fileName} — مدار`;
+
+            // Update icon based on ext
+            const ext = fileName.split(".").pop().toLowerCase();
+            const iconEl = document.querySelector("#dl-icon i");
+            if (["jpg", "png", "jpeg"].includes(ext))
+              iconEl.className = "fas fa-file-image";
+            else if (ext === "pdf") iconEl.className = "fas fa-file-pdf";
+            else if (["mp4", "avi"].includes(ext))
+              iconEl.className = "fas fa-file-video";
+          } catch (e) {
+            showToast("رابط التحميل غير صالح", "error");
+          }
+        } else {
+          document.getElementById("dl-file-name").textContent =
+            "لم يتم العثور على الملف";
+          document.getElementById("dl-download-btn").disabled = true;
+          document.getElementById("dl-download-btn").style.opacity = "0.5";
+        }
+      });
+
+      function downloadFile() {
+        if (window.currentDownloadUrl) {
+          showToast("جاري بدء التحميل...", "success");
+          setTimeout(() => {
+            window.location.href = window.currentDownloadUrl;
+          }, 500);
+        }
+      }
+    </script>
+  </body>
+</html>
